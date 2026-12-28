@@ -8,7 +8,7 @@ Hai notebook chạy độc lập và giải thích từng bước bằng tiếng
 Trong môi trường Python từ 3.10, cài thư viện của LAB 3 rồi mở JupyterLab. Chạy các lệnh sau từ thư mục gốc repository:
 
 ```sh
-cd LAB3
+cd LAB_3
 python -m pip install -r requirements-lab3.txt
 python -m jupyter lab
 ```
