@@ -13,11 +13,17 @@ python -m venv .venv
 
 Chọn kernel của môi trường vừa tạo và chạy **Run All** với thư mục làm việc là LAB1. Lần đầu cần kết nối mạng để torchvision tải [FashionMNIST](https://github.com/zalandoresearch/fashion-mnist) vào `data/`. Notebook dùng đường dẫn HTTPS của Zalando. Để chạy ngoại tuyến sau khi cài thư viện, chép bốn tệp IDX đã giải nén vào `data/FashionMNIST/raw/`. Cần cả ảnh và nhãn cho hai tập `train` và `t10k`.
 
-Bản kiểm tra dùng Windows, Python 3.12.9 và 4 luồng CPU. Dữ liệu chiếm khoảng 85 MB khi giữ cả tệp nén và tệp giải nén. Mạng học theo batch để giới hạn bộ nhớ. Hai cấu hình mất tổng cộng 82,7 giây để train và chạy validation trong lần kiểm tra này, chưa tính thời gian cài thư viện hay tải dữ liệu.
+Bản kiểm tra dùng Windows, Python 3.12.9 và 4 luồng CPU. Dữ liệu chiếm khoảng 86 MB khi giữ cả tệp nén và tệp giải nén. Mạng học theo batch để giới hạn bộ nhớ. Hai cấu hình mất tổng cộng 82,7 giây để train và chạy validation trong lần kiểm tra này, chưa tính thời gian cài thư viện hay tải dữ liệu.
 
 Hai lần thử dùng chung 54.000 ảnh train, 6.000 ảnh validation và seed 42. Giữ riêng 10.000 ảnh test để đánh giá sau khi chọn mô hình.
 
 ## Đối chiếu với mục 14.1 của [quy định nhóm](../AGENTS.md)
+
+**Đề bài** yêu cầu tự xây dựng, huấn luyện và đánh giá mạng PyTorch trên FashionMNIST, thử thay đổi kiến trúc hoặc siêu tham số, vẽ loss, minh họa dự đoán và lưu rồi tải lại mô hình. Mã Python nằm trong notebook, kèm phần giải thích và nguồn tham khảo. Báo cáo ngắn và hai hình nằm bên dưới.
+
+**Quy định bổ sung của nhóm** yêu cầu lấy validation từ train, giữ riêng test, dùng cùng cách chia và ghi seed khi so sánh. Đồ thị cần phân biệt hai đường loss và ghi rõ trục. Cần đối chiếu đầu ra trước và sau khi lưu, phân tích ảnh sai và hướng dẫn chạy lại.
+
+**Lựa chọn của bài này** gồm MLP một lớp ẩn, SGD, batch 128, seed 42 và 5 epoch cho mỗi learning rate. Đây là cấu hình để so sánh trên CPU. Đề không đặt ngưỡng accuracy. Phần recall theo lớp giúp xác định nhóm ảnh khó nhận diện.
 
 | Yêu cầu | Bằng chứng trong Lab 1 |
 |---|---|
@@ -30,6 +36,8 @@ Hai lần thử dùng chung 54.000 ảnh train, 6.000 ảnh validation và seed 
 | Bàn giao | Notebook, báo cáo bên dưới, hai hình PNG và [danh sách thư viện](requirements.txt). |
 
 ## Báo cáo ngắn
+
+Các số liệu và nhận xét dưới đây cũng như mục 8 của notebook mô tả lần chạy đã lưu. Nếu thay đổi cấu hình, hãy đối chiếu lại với kết quả mới ở mục 5–7 trước khi dùng báo cáo.
 
 Mạng MLP trải ảnh xám 28 × 28 thành 784 giá trị, đi qua một lớp ẩn 128 nút với ReLU rồi trả về điểm cho 10 lớp. Cả hai lần chạy dùng SGD, CrossEntropyLoss, batch 128 và 5 epoch trên CPU. Chỉ learning rate thay đổi. Dữ liệu dùng bản FashionMNIST chuẩn đọc bằng torchvision 0.29.2. Bốn tệp IDX dùng trong lần đầu khớp từng byte với bản tải lại từ Zalando ngày 29/12/2026. Không loại ảnh nào vì không phát hiện ảnh rỗng, sai kích thước hay trùng từng pixel.
 
