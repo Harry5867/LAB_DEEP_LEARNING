@@ -67,7 +67,7 @@ Sau bước này kiểm tra số ảnh và số nhãn theo tập, ID không giao
 ## 5. Xây mô hình đã huấn luyện sẵn
 
 - **Hugging Face Datasets** đọc dữ liệu; **Hugging Face Hub** cung cấp checkpoint; **timm** nạp mô hình và cấu hình tiền xử lý của trọng số; **PyTorch** định nghĩa và huấn luyện mạng. [Hướng dẫn timm](https://huggingface.co/docs/timm/quickstart).
-- Dùng cùng họ checkpoint ImageNet-1K `tv_in1k` để giảm khác biệt do nguồn trọng số. Ghi chính xác phiên bản thư viện và mã checkpoint. [ResNet18](https://huggingface.co/timm/resnet18.tv_in1k) · [VGG16](https://huggingface.co/timm/vgg16.tv_in1k) · [DenseNet121](https://huggingface.co/timm/densenet121.tv_in1k).
+- Dùng cùng họ checkpoint ImageNet-1K `tv_in1k` để giảm khác biệt do nguồn trọng số. Ghi chính xác phiên bản thư viện và mã checkpoint. [ResNet18](https://huggingface.co/timm/resnet18.tv_in1k) · [    ](https://huggingface.co/timm/vgg16.tv_in1k) · [DenseNet121](https://huggingface.co/timm/densenet121.tv_in1k).
 - Slide minh họa `torchvision.models`. Thiết kế này dùng `timm` để đáp ứng yêu cầu mới, vẫn khảo sát và điều chỉnh pretrained model theo đúng các bước. `torchvision` đảm nhiệm transforms.
 - Lớp có tên **`_mymodel`**, kế thừa **`torch.nn.Module`**. `torch.nn` là mô-đun chứa các lớp mạng. Trong `__init__`, tải kiến trúc và trọng số, freeze phần cũ, thay lớp cuối bằng lớp có hai đầu ra. `forward` trả về hai điểm thô (logits) cho mỗi ảnh, theo thứ tự mèo, chó.
 - In cấu trúc và lớp cuối 1.000 đầu ra trước khi thay. Với ResNet18, ảnh → bộ rút đặc trưng → 512 số → lớp mới → 2 điểm → chọn điểm cao hơn. Lớp mới có 512 × 2 trọng số và 2 độ lệch, tổng 1.026 tham số học được. VGG16 và DenseNet121 có kích thước lớp cuối riêng, nên đọc kiến trúc và đếm thực tế.
