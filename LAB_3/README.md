@@ -27,7 +27,30 @@ Demo có ô nhập câu, nút **Phân tích**, hai thanh điểm và bảng có 
 4. Dùng cùng tập test và cùng điểm dự đoán của checkpoint để so sánh ngưỡng 0,5 với ngưỡng đã chọn. Notebook cũng giữ phép so sánh trước/sau fine-tune ở ngưỡng mặc định.
 5. Xem ma trận nhầm lẫn, lọc các review sai có điểm cao, rồi kiểm tra dự đoán sau khi lưu và tải lại mô hình.
 
-Lần chạy QUICK công bố trong [bảng HTML](threshold_comparison.html) dùng 256 mẫu validation và 128 mẫu test. Ngưỡng 0,4446 tăng F1 POSITIVE từ 0,00% lên **62,63%**, với recall NEGATIVE **93,75%** trên test.
+## Kết quả đã chạy
+
+Các bảng dưới đây và đầu ra đã lưu trong hai notebook có thể đọc trực tiếp trên GitHub. Mở notebook bằng Jupyter để dùng nút phân tích, bộ lọc và biểu đồ tương tác.
+
+### Exercise 1 — Dự đoán các câu mẫu
+
+| Ví dụ | Câu | Dự kiến | Dự đoán | NEGATIVE | POSITIVE |
+| --- | --- | --- | --- | --- | --- |
+| Tích cực | I loved the acting and would happily watch the film again. | POSITIVE | POSITIVE | 0.02% | 99.98% |
+| Tiêu cực | The story was dull and the ending made no sense. | NEGATIVE | NEGATIVE | 99.98% | 0.02% |
+| Phủ định | The movie was not nearly as good as I had hoped. | NEGATIVE | NEGATIVE | 99.98% | 0.02% |
+| Khen chê | The acting was wonderful, but the story was unbearably slow. | Thảo luận | NEGATIVE | 99.83% | 0.17% |
+
+### Exercise 2 — So sánh ngưỡng
+
+Lần chạy QUICK trên CPU dùng 128 mẫu train, 256 validation và 128 test. Hai cột dùng cùng checkpoint và cùng thứ tự review. Xem [bảng HTML](threshold_comparison.html) để mở báo cáo riêng trong trình duyệt.
+
+| Chỉ số | Ngưỡng 0,5 | Ngưỡng 0.4446 |
+| --- | --- | --- |
+| Accuracy | 50.00% | 71.09% |
+| F1 POSITIVE | 0.00% | 62.63% |
+| Precision POSITIVE | 0.00% | 88.57% |
+| Recall POSITIVE | 0.00% | 48.44% |
+| Recall NEGATIVE | 100.00% | 93.75% |
 
 ## Cách chạy
 
