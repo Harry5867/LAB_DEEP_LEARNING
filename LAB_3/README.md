@@ -1,10 +1,35 @@
 # LAB 3 · Hugging Face
 
-Hai notebook chạy độc lập và giải thích từng bước bằng tiếng Việt:
+Hai notebook phân loại cảm xúc văn bản tiếng Anh thành `NEGATIVE` hoặc `POSITIVE`. Exercise 1 dùng một checkpoint đã được huấn luyện cho tác vụ này. Exercise 2 hướng dẫn huấn luyện tiếp DistilBERT nền trên IMDb và đánh giá kết quả. Hai notebook chạy độc lập.
 
-- [Exercise 1 — Phân tích cảm xúc](Lab_3_Exercise_1.ipynb) dùng DistilBERT SST-2 để thử câu tiếng Anh, xem bảng token và đọc điểm từng nhãn.
-- [Exercise 2 — Fine-tune](Lab_3_Exercise_2.ipynb) huấn luyện DistilBERT trên IMDb, chọn checkpoint và ngưỡng trên validation, sau đó so sánh với ngưỡng 0,5 trên cùng tập test. Biểu đồ HTML và bảng lọc mẫu sai xuất hiện ngay trong notebook.
-- [Bảng kết quả so sánh hai ngưỡng (HTML)](threshold_comparison.html) ghi lại lần chạy QUICK trên 128 mẫu test. Ngưỡng 0,4446 đạt F1 POSITIVE 62,63% và recall NEGATIVE 93,75%.
+## Tổng quan các file
+
+| File | Nội dung | Điểm cần đọc khi khảo sát code |
+|---|---|---|
+| [Exercise 1](Lab_3_Exercise_1.ipynb) | Suy luận với DistilBERT SST-2 và demo nhập câu | `CONFIG`, `predict(raw_text)`, ô demo và bảng token |
+| [Exercise 2](Lab_3_Exercise_2.ipynb) | Fine-tune DistilBERT trên IMDb, chọn ngưỡng và phân tích lỗi | `CONFIG`, các ô chia tập, huấn luyện, `select-threshold`, `evaluate-test` và `save-reload` |
+| [Bảng kết quả HTML](threshold_comparison.html) | Kết quả thực nghiệm QUICK khi so sánh ngưỡng 0,5 với ngưỡng đã chọn | Dùng cùng checkpoint và cùng 128 mẫu test |
+| [Thư viện cần cài](requirements-lab3.txt) | PyTorch, Hugging Face, JupyterLab và thư viện trực quan | Môi trường dùng chung cho cả hai notebook |
+
+## Exercise 1 — Suy luận cảm xúc
+
+**Đầu vào** là một câu tiếng Anh. Notebook nạp DistilBERT đã fine-tune trên SST-2, tách câu thành token, chạy suy luận và áp dụng softmax. **Đầu ra** của `predict(raw_text)` gồm nhãn, điểm của nhãn được chọn và điểm của cả hai lớp.
+
+Demo có ô nhập câu, nút **Phân tích**, hai thanh điểm và bảng có thể mở rộng để xem token, ID và attention mask. Các câu mẫu minh họa cách đọc dự đoán, kể cả câu phủ định và câu có cả lời khen lẫn lời chê.
+
+## Exercise 2 — Fine-tune và chọn ngưỡng
+
+**Đầu vào** là review IMDb tiếng Anh có nhãn `0 = NEGATIVE` hoặc `1 = POSITIVE`. **Đầu ra** gồm mô hình cùng tokenizer, chỉ số đánh giá, biểu đồ và bảng mẫu sai.
+
+1. Nạp IMDb và chia train/validation theo nhãn và nhóm văn bản trùng. EDA chỉ dùng tập train.
+2. Làm sạch và token hóa bằng tokenizer đi cùng DistilBERT. Fine-tune backbone và lớp phân loại bằng Hugging Face `Trainer`. Chọn checkpoint theo accuracy trên validation.
+3. Trên validation, chọn ngưỡng có F1 POSITIVE cao nhất trong các ngưỡng đạt sàn recall NEGATIVE 80%. Cố định ngưỡng trước khi chấm test.
+4. Dùng cùng tập test và cùng điểm dự đoán của checkpoint để so sánh ngưỡng 0,5 với ngưỡng đã chọn. Notebook cũng giữ phép so sánh trước/sau fine-tune ở ngưỡng mặc định.
+5. Xem ma trận nhầm lẫn, lọc các review sai có điểm cao, rồi kiểm tra dự đoán sau khi lưu và tải lại mô hình.
+
+Lần chạy QUICK công bố trong [bảng HTML](threshold_comparison.html) dùng 256 mẫu validation và 128 mẫu test. Ngưỡng 0,4446 tăng F1 POSITIVE từ 0,00% lên **62,63%**, với recall NEGATIVE **93,75%** trên test.
+
+## Cách chạy
 
 Trong môi trường Python từ 3.10, cài thư viện của LAB 3 rồi mở JupyterLab. Chạy các lệnh sau từ thư mục gốc repository:
 
