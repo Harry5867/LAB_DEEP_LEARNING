@@ -1,5 +1,4 @@
-data/
-runs/
+runs_v4/
 *.pt
 .ipynb_checkpoints/
 __pycache__/

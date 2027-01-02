@@ -1,7 +1,9 @@
 # Lab 2 · Phân loại ảnh mèo và chó
 
+**Bắt đầu tự code:** [Mở bản Jupyter có note từng dòng](Lab_2_Tu_Code.ipynb).
+
 - [Notebook hoàn chỉnh](Lab_2.ipynb) triển khai pipeline bảy bước.
-- [Notebook tự code](Lab_2_Tu_Code.ipynb) hướng dẫn từ một ảnh đến đánh giá mô hình.
+- [Notebook tự code](Lab_2_Tu_Code.ipynb) gom code, giải thích từng dòng và bài tập vào một file. Chọn kernel .lab2env và chạy từng ô từ trên xuống.
 - [Thiết kế bài toán](THIET-KE-PIPELINE-MEO-CHO.md) giải thích nghiệp vụ, cách thu ảnh và quyết định về dữ liệu.
 - [Quy chuẩn dự án](../AGENTS.md), xem mục 14.2 cho Lab 2.
 
